@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Screens read and write data only through `src/lib/api/index.ts`; each function names the REST endpoint it maps to. Why: the mock (browser storage) can be swapped for the user's Express/MongoDB backend without touching screens.
+- Business rules (year access, scoring, status, warning limit) live in `src/lib/rules.ts` with tests in `src/test/rules.test.ts`. Why: shared by UI and API layer.
+- `/student`, `/admin` and `/exam` layouts are `ssr: false` and guard with `requireRole` in `beforeLoad`. Why: the sample session lives in browser storage.
+- Admin area sets the `theme-admin` class on `<html>`. Why: dialogs render outside the layout and must share its colours.

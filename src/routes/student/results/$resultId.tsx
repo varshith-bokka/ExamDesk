@@ -70,7 +70,7 @@ function ResultPage() {
           </Panel>
         </div>
 
-        <Panel title="Answer review" description={review ? "Your answer and the correct answer for each question" : undefined}>
+        <Panel title="Answer review" {...(review ? { description: "Your answer and the correct answer for each question" } : {})}>
           {review ? (
             <ol className="grid gap-4">
               {review.map((item, i) => (

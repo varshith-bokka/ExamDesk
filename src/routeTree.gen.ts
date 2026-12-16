@@ -10,10 +10,12 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AdminLoginRouteImport } from './routes/admin-login'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as StudentRouteImport } from './routes/student'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as ExamAssessmentIdRouteImport } from './routes/exam/$assessmentId'
 import { Route as StudentIndexRouteImport } from './routes/student/index'
 import { Route as StudentAcademicYearRouteImport } from './routes/student/academic-year'
@@ -26,6 +28,11 @@ import { Route as StudentResultsResultIdRouteImport } from './routes/student/res
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
@@ -47,6 +54,11 @@ const StudentRoute = StudentRouteImport.update({
   id: '/student',
   path: '/student',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
 } as any)
 const ExamAssessmentIdRoute = ExamAssessmentIdRouteImport.update({
   id: '/exam/$assessmentId',
@@ -91,6 +103,7 @@ const StudentResultsResultIdRoute = StudentResultsResultIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/admin-login': typeof AdminLoginRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
@@ -100,6 +113,7 @@ export interface FileRoutesByFullPath {
   '/student/assessments': typeof StudentAssessmentsRoute
   '/student/performance': typeof StudentPerformanceRoute
   '/student/profile': typeof StudentProfileRoute
+  '/admin/': typeof AdminIndexRoute
   '/student/': typeof StudentIndexRoute
   '/student/results/$resultId': typeof StudentResultsResultIdRoute
   '/student/results/': typeof StudentResultsIndexRoute
@@ -114,6 +128,7 @@ export interface FileRoutesByTo {
   '/student/assessments': typeof StudentAssessmentsRoute
   '/student/performance': typeof StudentPerformanceRoute
   '/student/profile': typeof StudentProfileRoute
+  '/admin': typeof AdminIndexRoute
   '/student': typeof StudentIndexRoute
   '/student/results/$resultId': typeof StudentResultsResultIdRoute
   '/student/results': typeof StudentResultsIndexRoute
@@ -121,6 +136,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/admin-login': typeof AdminLoginRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
@@ -130,6 +146,7 @@ export interface FileRoutesById {
   '/student/assessments': typeof StudentAssessmentsRoute
   '/student/performance': typeof StudentPerformanceRoute
   '/student/profile': typeof StudentProfileRoute
+  '/admin/': typeof AdminIndexRoute
   '/student/': typeof StudentIndexRoute
   '/student/results/$resultId': typeof StudentResultsResultIdRoute
   '/student/results/': typeof StudentResultsIndexRoute
@@ -138,6 +155,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/admin-login'
     | '/login'
     | '/register'
@@ -147,6 +165,7 @@ export interface FileRouteTypes {
     | '/student/assessments'
     | '/student/performance'
     | '/student/profile'
+    | '/admin/'
     | '/student/'
     | '/student/results/$resultId'
     | '/student/results/'
@@ -161,12 +180,14 @@ export interface FileRouteTypes {
     | '/student/assessments'
     | '/student/performance'
     | '/student/profile'
+    | '/admin'
     | '/student'
     | '/student/results/$resultId'
     | '/student/results'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/admin-login'
     | '/login'
     | '/register'
@@ -176,6 +197,7 @@ export interface FileRouteTypes {
     | '/student/assessments'
     | '/student/performance'
     | '/student/profile'
+    | '/admin/'
     | '/student/'
     | '/student/results/$resultId'
     | '/student/results/'
@@ -183,6 +205,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
@@ -197,6 +220,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin-login': {
@@ -226,6 +256,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/student'
       preLoaderRoute: typeof StudentRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/exam/$assessmentId': {
       id: '/exam/$assessmentId'
@@ -286,6 +323,16 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 interface StudentRouteChildren {
   StudentAcademicYearRoute: typeof StudentAcademicYearRoute
   StudentAssessmentsRoute: typeof StudentAssessmentsRoute
@@ -311,6 +358,7 @@ const StudentRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
