@@ -10,33 +10,184 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminLoginRouteImport } from './routes/admin-login'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as StudentRouteImport } from './routes/student'
+import { Route as ExamAssessmentIdRouteImport } from './routes/exam/$assessmentId'
+import { Route as StudentIndexRouteImport } from './routes/student/index'
+import { Route as StudentAcademicYearRouteImport } from './routes/student/academic-year'
+import { Route as StudentAssessmentsRouteImport } from './routes/student/assessments'
+import { Route as StudentPerformanceRouteImport } from './routes/student/performance'
+import { Route as StudentProfileRouteImport } from './routes/student/profile'
+import { Route as StudentResultsIndexRouteImport } from './routes/student/results/index'
+import { Route as StudentResultsResultIdRouteImport } from './routes/student/results/$resultId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin-login',
+  path: '/admin-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentRoute = StudentRouteImport.update({
+  id: '/student',
+  path: '/student',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExamAssessmentIdRoute = ExamAssessmentIdRouteImport.update({
+  id: '/exam/$assessmentId',
+  path: '/exam/$assessmentId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StudentIndexRoute = StudentIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentAcademicYearRoute = StudentAcademicYearRouteImport.update({
+  id: '/academic-year',
+  path: '/academic-year',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentAssessmentsRoute = StudentAssessmentsRouteImport.update({
+  id: '/assessments',
+  path: '/assessments',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentPerformanceRoute = StudentPerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentProfileRoute = StudentProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentResultsIndexRoute = StudentResultsIndexRouteImport.update({
+  id: '/results/',
+  path: '/results/',
+  getParentRoute: () => StudentRoute,
+} as any)
+const StudentResultsResultIdRoute = StudentResultsResultIdRouteImport.update({
+  id: '/results/$resultId',
+  path: '/results/$resultId',
+  getParentRoute: () => StudentRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin-login': typeof AdminLoginRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/student': typeof StudentRouteWithChildren
+  '/exam/$assessmentId': typeof ExamAssessmentIdRoute
+  '/student/academic-year': typeof StudentAcademicYearRoute
+  '/student/assessments': typeof StudentAssessmentsRoute
+  '/student/performance': typeof StudentPerformanceRoute
+  '/student/profile': typeof StudentProfileRoute
+  '/student/': typeof StudentIndexRoute
+  '/student/results/$resultId': typeof StudentResultsResultIdRoute
+  '/student/results/': typeof StudentResultsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin-login': typeof AdminLoginRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/exam/$assessmentId': typeof ExamAssessmentIdRoute
+  '/student/academic-year': typeof StudentAcademicYearRoute
+  '/student/assessments': typeof StudentAssessmentsRoute
+  '/student/performance': typeof StudentPerformanceRoute
+  '/student/profile': typeof StudentProfileRoute
+  '/student': typeof StudentIndexRoute
+  '/student/results/$resultId': typeof StudentResultsResultIdRoute
+  '/student/results': typeof StudentResultsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin-login': typeof AdminLoginRoute
+  '/login': typeof LoginRoute
+  '/register': typeof RegisterRoute
+  '/student': typeof StudentRouteWithChildren
+  '/exam/$assessmentId': typeof ExamAssessmentIdRoute
+  '/student/academic-year': typeof StudentAcademicYearRoute
+  '/student/assessments': typeof StudentAssessmentsRoute
+  '/student/performance': typeof StudentPerformanceRoute
+  '/student/profile': typeof StudentProfileRoute
+  '/student/': typeof StudentIndexRoute
+  '/student/results/$resultId': typeof StudentResultsResultIdRoute
+  '/student/results/': typeof StudentResultsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin-login'
+    | '/login'
+    | '/register'
+    | '/student'
+    | '/exam/$assessmentId'
+    | '/student/academic-year'
+    | '/student/assessments'
+    | '/student/performance'
+    | '/student/profile'
+    | '/student/'
+    | '/student/results/$resultId'
+    | '/student/results/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin-login'
+    | '/login'
+    | '/register'
+    | '/exam/$assessmentId'
+    | '/student/academic-year'
+    | '/student/assessments'
+    | '/student/performance'
+    | '/student/profile'
+    | '/student'
+    | '/student/results/$resultId'
+    | '/student/results'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin-login'
+    | '/login'
+    | '/register'
+    | '/student'
+    | '/exam/$assessmentId'
+    | '/student/academic-year'
+    | '/student/assessments'
+    | '/student/performance'
+    | '/student/profile'
+    | '/student/'
+    | '/student/results/$resultId'
+    | '/student/results/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminLoginRoute: typeof AdminLoginRoute
+  LoginRoute: typeof LoginRoute
+  RegisterRoute: typeof RegisterRoute
+  StudentRoute: typeof StudentRouteWithChildren
+  ExamAssessmentIdRoute: typeof ExamAssessmentIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +199,123 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin-login': {
+      id: '/admin-login'
+      path: '/admin-login'
+      fullPath: '/admin-login'
+      preLoaderRoute: typeof AdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student': {
+      id: '/student'
+      path: '/student'
+      fullPath: '/student'
+      preLoaderRoute: typeof StudentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/exam/$assessmentId': {
+      id: '/exam/$assessmentId'
+      path: '/exam/$assessmentId'
+      fullPath: '/exam/$assessmentId'
+      preLoaderRoute: typeof ExamAssessmentIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/student/': {
+      id: '/student/'
+      path: '/'
+      fullPath: '/student/'
+      preLoaderRoute: typeof StudentIndexRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/academic-year': {
+      id: '/student/academic-year'
+      path: '/academic-year'
+      fullPath: '/student/academic-year'
+      preLoaderRoute: typeof StudentAcademicYearRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/assessments': {
+      id: '/student/assessments'
+      path: '/assessments'
+      fullPath: '/student/assessments'
+      preLoaderRoute: typeof StudentAssessmentsRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/performance': {
+      id: '/student/performance'
+      path: '/performance'
+      fullPath: '/student/performance'
+      preLoaderRoute: typeof StudentPerformanceRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/profile': {
+      id: '/student/profile'
+      path: '/profile'
+      fullPath: '/student/profile'
+      preLoaderRoute: typeof StudentProfileRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/results/': {
+      id: '/student/results/'
+      path: '/results'
+      fullPath: '/student/results/'
+      preLoaderRoute: typeof StudentResultsIndexRouteImport
+      parentRoute: typeof StudentRoute
+    }
+    '/student/results/$resultId': {
+      id: '/student/results/$resultId'
+      path: '/results/$resultId'
+      fullPath: '/student/results/$resultId'
+      preLoaderRoute: typeof StudentResultsResultIdRouteImport
+      parentRoute: typeof StudentRoute
+    }
   }
 }
 
+interface StudentRouteChildren {
+  StudentAcademicYearRoute: typeof StudentAcademicYearRoute
+  StudentAssessmentsRoute: typeof StudentAssessmentsRoute
+  StudentPerformanceRoute: typeof StudentPerformanceRoute
+  StudentProfileRoute: typeof StudentProfileRoute
+  StudentIndexRoute: typeof StudentIndexRoute
+  StudentResultsResultIdRoute: typeof StudentResultsResultIdRoute
+  StudentResultsIndexRoute: typeof StudentResultsIndexRoute
+}
+
+const StudentRouteChildren: StudentRouteChildren = {
+  StudentAcademicYearRoute: StudentAcademicYearRoute,
+  StudentAssessmentsRoute: StudentAssessmentsRoute,
+  StudentPerformanceRoute: StudentPerformanceRoute,
+  StudentProfileRoute: StudentProfileRoute,
+  StudentIndexRoute: StudentIndexRoute,
+  StudentResultsResultIdRoute: StudentResultsResultIdRoute,
+  StudentResultsIndexRoute: StudentResultsIndexRoute,
+}
+
+const StudentRouteWithChildren =
+  StudentRoute._addFileChildren(StudentRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminLoginRoute: AdminLoginRoute,
+  LoginRoute: LoginRoute,
+  RegisterRoute: RegisterRoute,
+  StudentRoute: StudentRouteWithChildren,
+  ExamAssessmentIdRoute: ExamAssessmentIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
