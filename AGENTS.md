@@ -30,6 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+
+This project is **ExamDesk**, an admin assessment management system. Development is continued with **Kilo Code** as the primary coding assistant (Lovable credits have been exhausted).
+
 - Screens read and write data only through `src/lib/api/index.ts`; each function names the REST endpoint it maps to. Why: the mock (browser storage) can be swapped for the user's Express/MongoDB backend without touching screens.
 - Business rules (year access, scoring, status, warning limit) live in `src/lib/rules.ts` with tests in `src/test/rules.test.ts`. Why: shared by UI and API layer.
 - `/student`, `/admin` and `/exam` layouts are `ssr: false` and guard with `requireRole` in `beforeLoad`. Why: the sample session lives in browser storage.

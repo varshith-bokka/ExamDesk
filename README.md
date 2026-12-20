@@ -1,48 +1,68 @@
-# Screenshot-Perfect Build
+# ExamDesk
 
-Implement exactly the screenshot and nothing else
+Admin Assessment Management System for colleges and examination cells.
 
-This project was built with [Lovable](https://lovable.dev).
+ExamDesk is a college assessment platform: students take timed online assessments for their academic year and see results at once, while admins manage papers, students, proctoring signals, reports, and system settings.
 
-## Build with Lovable
+## Purpose
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/4a6a864b-718a-41a3-91dc-65110c45943e).
+- **Students**: view academic years, attend assigned assessments, see instant results, track performance, and manage their profile.
+- **Admins (examination cell)**: manage academic years, create and edit assessments with questions, oversee the student roster, review proctoring logs, generate reports, and configure exam rules and settings.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+## Features
 
-## Admin Assessment Management System
+- Role-based access (Student / Admin) with guarded routes
+- Timed online assessments with fullscreen mode, question palette, mark-for-review, auto-save, and auto-submit
+- Proctoring signals (fullscreen exit / tab switch) logged with timestamps
+- Instant scoring and year-wise / department-wise reports with CSV export
+- Academic year, student, and assessment CRUD management
+- System settings and exam rules (warning limit, scoring, status)
+- Student and admin profile management
 
-TanStack Start application with role-based access (Student, Admin) covering the full assessment lifecycle:
+## Technology stack
 
-- **Students**: view academic years, assessments, results, and profile
-- **Admin**: manage academic years, assessments (CRUD + question management), students, reports, proctoring logs, settings, and profile
+- [TanStack Start](https://tanstack.com/start) (React router + SSR)
+- [React](https://react.dev/) 19 with TypeScript
+- [Tailwind CSS](https://tailwindcss.com/)
+- [Radix UI](https://www.radix-ui.com/) primitives
+- [Lucide React](https://lucide.dev/) icons
+- [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/) validation
+- [Vitest](https://vitest.dev/) for unit tests
 
-### Admin routes (`src/routes/admin/`)
+## Project structure
 
-| Route | Purpose |
-|-------|---------|
-| `index.tsx` | Admin dashboard |
-| `academic-years.tsx` | Academic year management |
-| `assessments.tsx` | Assessment list |
-| `assessments/$assessmentId.tsx` | Assessment detail & questions |
-| `assessments/new.tsx` | Create assessment |
-| `assessments/$assessmentId/edit.tsx` | Edit assessment |
-| `students.tsx` | Student roster |
-| `students/$id.tsx` | Student detail |
-| `reports.tsx` | Assessment reports & CSV export |
-| `proctoring.tsx` | Proctoring activity logs |
-| `settings.tsx` | System settings & exam rules |
-| `profile.tsx` | Admin profile |
+```
+src/
+  lib/           # API client, seed data, business rules, schemas, types, brand config
+  routes/        # TanStack Start file-based routes (/, /login, /register, /admin, /student, /exam)
+  components/    # Shared UI (auth layout, shell, brand, forms, panels)
+  test/          # Unit tests (business rules)
+```
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+This project is continued with [Kilo Code](https://kilo.ai) as the primary coding assistant (Lovable credits have been exhausted).
+
+You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
 git clone <this-repository-url>
-cd <repository-name>
+cd examdesk
 npm i
 npm run dev
 ```
+
+Available scripts:
+
+| Script | Purpose |
+|--------|---------|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Format with Prettier |
+| `npm test` | Run the test suite |
+
+## Deployment
+
+The app is a TanStack Start application. Build with `npm run build` and deploy the output to any platform that supports Node.js SSR (or follow your hosting provider's TanStack Start guide).
