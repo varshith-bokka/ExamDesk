@@ -66,3 +66,5 @@ Available scripts:
 ## Deployment
 
 The app is a TanStack Start application. Build with `npm run build` and deploy the output to any platform that supports Node.js SSR (or follow your hosting provider's TanStack Start guide).
+
+**Live demo:** https://exam-desk-mu.vercel.app/ (deployed on Vercel)
