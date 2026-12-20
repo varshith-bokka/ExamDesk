@@ -85,12 +85,7 @@ export interface Result {
 
 // "webcam" is reserved so webcam monitoring can be added without changing the log shape.
 export type ProctorEventType =
-  | "fullscreen_exit"
-  | "tab_switch"
-  | "window_blur"
-  | "auto_submit"
-  | "flagged"
-  | "webcam";
+  "fullscreen_exit" | "tab_switch" | "window_blur" | "auto_submit" | "flagged" | "webcam";
 export interface ProctorLog {
   id: string;
   attemptId: string;

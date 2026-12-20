@@ -58,7 +58,11 @@ export function downloadCsv(filename: string, rows: (string | number)[][]) {
   setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
-const normalise = (h: string) => h.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+const normalise = (h: string) =>
+  h
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
 
 /** Turns a table (first row = headings) into objects keyed by normalised heading. */
 export function tableToRecords(table: string[][]): Record<string, string>[] {

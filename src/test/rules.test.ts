@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { canStudentAccess, scoreAttempt, studentStatus, violationOutcome, windowStatus } from "@/lib/rules";
+import {
+  canStudentAccess,
+  scoreAttempt,
+  studentStatus,
+  violationOutcome,
+  windowStatus,
+} from "@/lib/rules";
 
 const base = { published: true, year: 2 as const, department: null, section: null };
 const student = { year: 2 as const, department: "CSE", section: "A" };
@@ -9,7 +15,8 @@ describe("academic-year access", () => {
     expect(canStudentAccess(student, base)).toBe(true);
   });
   it("blocks assessments of every other year", () => {
-    for (const year of [1, 3, 4] as const) expect(canStudentAccess(student, { ...base, year })).toBe(false);
+    for (const year of [1, 3, 4] as const)
+      expect(canStudentAccess(student, { ...base, year })).toBe(false);
   });
   it("applies department and section restrictions when set", () => {
     expect(canStudentAccess(student, { ...base, department: "ECE" })).toBe(false);
@@ -30,7 +37,17 @@ describe("scoring", () => {
   ];
   it("counts correct, incorrect and unanswered questions", () => {
     const s = scoreAttempt(qs, { a: 0, b: 3, d: 3 }, 0, 40);
-    expect(s).toMatchObject({ totalQuestions: 4, attempted: 3, correct: 2, incorrect: 1, unanswered: 1, totalMarks: 10, obtainedMarks: 6, percentage: 60, status: "Pass" });
+    expect(s).toMatchObject({
+      totalQuestions: 4,
+      attempted: 3,
+      correct: 2,
+      incorrect: 1,
+      unanswered: 1,
+      totalMarks: 10,
+      obtainedMarks: 6,
+      percentage: 60,
+      status: "Pass",
+    });
   });
   it("deducts negative marks for wrong answers only, never below zero", () => {
     expect(scoreAttempt(qs, { a: 0, b: 3, d: 3 }, 0.5, 40).obtainedMarks).toBe(5.5);
@@ -44,10 +61,17 @@ describe("scoring", () => {
 
 describe("assessment status", () => {
   const now = new Date("2026-12-16T10:00:00Z");
-  const win = { published: true, startAt: "2026-12-16T09:00:00Z", endAt: "2026-12-16T12:00:00Z", maxAttempts: 1 };
+  const win = {
+    published: true,
+    startAt: "2026-12-16T09:00:00Z",
+    endAt: "2026-12-16T12:00:00Z",
+    maxAttempts: 1,
+  };
   it("follows the start and end time", () => {
     expect(windowStatus(win, now)).toBe("active");
-    expect(windowStatus({ ...win, startAt: "2026-12-17T09:00:00Z", endAt: "2026-12-18T09:00:00Z" }, now)).toBe("upcoming");
+    expect(
+      windowStatus({ ...win, startAt: "2026-12-17T09:00:00Z", endAt: "2026-12-18T09:00:00Z" }, now),
+    ).toBe("upcoming");
     expect(windowStatus({ ...win, endAt: "2026-12-16T09:30:00Z" }, now)).toBe("expired");
     expect(windowStatus({ ...win, published: false }, now)).toBe("draft");
   });

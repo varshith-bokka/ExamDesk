@@ -16,14 +16,25 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as StudentRouteImport } from './routes/student'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAcademicYearsRouteImport } from './routes/admin/academic-years'
+import { Route as AdminAssessmentsRouteImport } from './routes/admin/assessments'
+import { Route as AdminProctoringRouteImport } from './routes/admin/proctoring'
+import { Route as AdminProfileRouteImport } from './routes/admin/profile'
+import { Route as AdminReportsRouteImport } from './routes/admin/reports'
+import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
+import { Route as AdminStudentsRouteImport } from './routes/admin/students'
 import { Route as ExamAssessmentIdRouteImport } from './routes/exam/$assessmentId'
 import { Route as StudentIndexRouteImport } from './routes/student/index'
 import { Route as StudentAcademicYearRouteImport } from './routes/student/academic-year'
 import { Route as StudentAssessmentsRouteImport } from './routes/student/assessments'
 import { Route as StudentPerformanceRouteImport } from './routes/student/performance'
 import { Route as StudentProfileRouteImport } from './routes/student/profile'
+import { Route as AdminAssessmentsAssessmentIdRouteImport } from './routes/admin/assessments/$assessmentId'
+import { Route as AdminAssessmentsNewRouteImport } from './routes/admin/assessments/new'
+import { Route as AdminStudentsIdRouteImport } from './routes/admin/students/$id'
 import { Route as StudentResultsIndexRouteImport } from './routes/student/results/index'
 import { Route as StudentResultsResultIdRouteImport } from './routes/student/results/$resultId'
+import { Route as AdminAssessmentsAssessmentIdEditRouteImport } from './routes/admin/assessments/$assessmentId/edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -60,6 +71,41 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminAcademicYearsRoute = AdminAcademicYearsRouteImport.update({
+  id: '/academic-years',
+  path: '/academic-years',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminAssessmentsRoute = AdminAssessmentsRouteImport.update({
+  id: '/assessments',
+  path: '/assessments',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProctoringRoute = AdminProctoringRouteImport.update({
+  id: '/proctoring',
+  path: '/proctoring',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProfileRoute = AdminProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminStudentsRoute = AdminStudentsRouteImport.update({
+  id: '/students',
+  path: '/students',
+  getParentRoute: () => AdminRoute,
+} as any)
 const ExamAssessmentIdRoute = ExamAssessmentIdRouteImport.update({
   id: '/exam/$assessmentId',
   path: '/exam/$assessmentId',
@@ -90,6 +136,22 @@ const StudentProfileRoute = StudentProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => StudentRoute,
 } as any)
+const AdminAssessmentsAssessmentIdRoute =
+  AdminAssessmentsAssessmentIdRouteImport.update({
+    id: '/$assessmentId',
+    path: '/$assessmentId',
+    getParentRoute: () => AdminAssessmentsRoute,
+  } as any)
+const AdminAssessmentsNewRoute = AdminAssessmentsNewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => AdminAssessmentsRoute,
+} as any)
+const AdminStudentsIdRoute = AdminStudentsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AdminStudentsRoute,
+} as any)
 const StudentResultsIndexRoute = StudentResultsIndexRouteImport.update({
   id: '/results/',
   path: '/results/',
@@ -100,6 +162,12 @@ const StudentResultsResultIdRoute = StudentResultsResultIdRouteImport.update({
   path: '/results/$resultId',
   getParentRoute: () => StudentRoute,
 } as any)
+const AdminAssessmentsAssessmentIdEditRoute =
+  AdminAssessmentsAssessmentIdEditRouteImport.update({
+    id: '/edit',
+    path: '/edit',
+    getParentRoute: () => AdminAssessmentsAssessmentIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -108,6 +176,13 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/student': typeof StudentRouteWithChildren
+  '/admin/academic-years': typeof AdminAcademicYearsRoute
+  '/admin/assessments': typeof AdminAssessmentsRouteWithChildren
+  '/admin/proctoring': typeof AdminProctoringRoute
+  '/admin/profile': typeof AdminProfileRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/students': typeof AdminStudentsRouteWithChildren
   '/exam/$assessmentId': typeof ExamAssessmentIdRoute
   '/student/academic-year': typeof StudentAcademicYearRoute
   '/student/assessments': typeof StudentAssessmentsRoute
@@ -115,14 +190,25 @@ export interface FileRoutesByFullPath {
   '/student/profile': typeof StudentProfileRoute
   '/admin/': typeof AdminIndexRoute
   '/student/': typeof StudentIndexRoute
+  '/admin/assessments/$assessmentId': typeof AdminAssessmentsAssessmentIdRouteWithChildren
+  '/admin/assessments/new': typeof AdminAssessmentsNewRoute
+  '/admin/students/$id': typeof AdminStudentsIdRoute
   '/student/results/$resultId': typeof StudentResultsResultIdRoute
   '/student/results/': typeof StudentResultsIndexRoute
+  '/admin/assessments/$assessmentId/edit': typeof AdminAssessmentsAssessmentIdEditRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin-login': typeof AdminLoginRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
+  '/admin/academic-years': typeof AdminAcademicYearsRoute
+  '/admin/assessments': typeof AdminAssessmentsRouteWithChildren
+  '/admin/proctoring': typeof AdminProctoringRoute
+  '/admin/profile': typeof AdminProfileRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/students': typeof AdminStudentsRouteWithChildren
   '/exam/$assessmentId': typeof ExamAssessmentIdRoute
   '/student/academic-year': typeof StudentAcademicYearRoute
   '/student/assessments': typeof StudentAssessmentsRoute
@@ -130,8 +216,12 @@ export interface FileRoutesByTo {
   '/student/profile': typeof StudentProfileRoute
   '/admin': typeof AdminIndexRoute
   '/student': typeof StudentIndexRoute
+  '/admin/assessments/$assessmentId': typeof AdminAssessmentsAssessmentIdRouteWithChildren
+  '/admin/assessments/new': typeof AdminAssessmentsNewRoute
+  '/admin/students/$id': typeof AdminStudentsIdRoute
   '/student/results/$resultId': typeof StudentResultsResultIdRoute
   '/student/results': typeof StudentResultsIndexRoute
+  '/admin/assessments/$assessmentId/edit': typeof AdminAssessmentsAssessmentIdEditRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -141,6 +231,13 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/student': typeof StudentRouteWithChildren
+  '/admin/academic-years': typeof AdminAcademicYearsRoute
+  '/admin/assessments': typeof AdminAssessmentsRouteWithChildren
+  '/admin/proctoring': typeof AdminProctoringRoute
+  '/admin/profile': typeof AdminProfileRoute
+  '/admin/reports': typeof AdminReportsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/students': typeof AdminStudentsRouteWithChildren
   '/exam/$assessmentId': typeof ExamAssessmentIdRoute
   '/student/academic-year': typeof StudentAcademicYearRoute
   '/student/assessments': typeof StudentAssessmentsRoute
@@ -148,8 +245,12 @@ export interface FileRoutesById {
   '/student/profile': typeof StudentProfileRoute
   '/admin/': typeof AdminIndexRoute
   '/student/': typeof StudentIndexRoute
+  '/admin/assessments/$assessmentId': typeof AdminAssessmentsAssessmentIdRouteWithChildren
+  '/admin/assessments/new': typeof AdminAssessmentsNewRoute
+  '/admin/students/$id': typeof AdminStudentsIdRoute
   '/student/results/$resultId': typeof StudentResultsResultIdRoute
   '/student/results/': typeof StudentResultsIndexRoute
+  '/admin/assessments/$assessmentId/edit': typeof AdminAssessmentsAssessmentIdEditRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -160,6 +261,13 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/student'
+    | '/admin/academic-years'
+    | '/admin/assessments'
+    | '/admin/proctoring'
+    | '/admin/profile'
+    | '/admin/reports'
+    | '/admin/settings'
+    | '/admin/students'
     | '/exam/$assessmentId'
     | '/student/academic-year'
     | '/student/assessments'
@@ -167,14 +275,25 @@ export interface FileRouteTypes {
     | '/student/profile'
     | '/admin/'
     | '/student/'
+    | '/admin/assessments/$assessmentId'
+    | '/admin/assessments/new'
+    | '/admin/students/$id'
     | '/student/results/$resultId'
     | '/student/results/'
+    | '/admin/assessments/$assessmentId/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/admin-login'
     | '/login'
     | '/register'
+    | '/admin/academic-years'
+    | '/admin/assessments'
+    | '/admin/proctoring'
+    | '/admin/profile'
+    | '/admin/reports'
+    | '/admin/settings'
+    | '/admin/students'
     | '/exam/$assessmentId'
     | '/student/academic-year'
     | '/student/assessments'
@@ -182,8 +301,12 @@ export interface FileRouteTypes {
     | '/student/profile'
     | '/admin'
     | '/student'
+    | '/admin/assessments/$assessmentId'
+    | '/admin/assessments/new'
+    | '/admin/students/$id'
     | '/student/results/$resultId'
     | '/student/results'
+    | '/admin/assessments/$assessmentId/edit'
   id:
     | '__root__'
     | '/'
@@ -192,6 +315,13 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/student'
+    | '/admin/academic-years'
+    | '/admin/assessments'
+    | '/admin/proctoring'
+    | '/admin/profile'
+    | '/admin/reports'
+    | '/admin/settings'
+    | '/admin/students'
     | '/exam/$assessmentId'
     | '/student/academic-year'
     | '/student/assessments'
@@ -199,8 +329,12 @@ export interface FileRouteTypes {
     | '/student/profile'
     | '/admin/'
     | '/student/'
+    | '/admin/assessments/$assessmentId'
+    | '/admin/assessments/new'
+    | '/admin/students/$id'
     | '/student/results/$resultId'
     | '/student/results/'
+    | '/admin/assessments/$assessmentId/edit'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -264,6 +398,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/academic-years': {
+      id: '/admin/academic-years'
+      path: '/academic-years'
+      fullPath: '/admin/academic-years'
+      preLoaderRoute: typeof AdminAcademicYearsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/assessments': {
+      id: '/admin/assessments'
+      path: '/assessments'
+      fullPath: '/admin/assessments'
+      preLoaderRoute: typeof AdminAssessmentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/proctoring': {
+      id: '/admin/proctoring'
+      path: '/proctoring'
+      fullPath: '/admin/proctoring'
+      preLoaderRoute: typeof AdminProctoringRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/profile': {
+      id: '/admin/profile'
+      path: '/profile'
+      fullPath: '/admin/profile'
+      preLoaderRoute: typeof AdminProfileRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/reports': {
+      id: '/admin/reports'
+      path: '/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/students': {
+      id: '/admin/students'
+      path: '/students'
+      fullPath: '/admin/students'
+      preLoaderRoute: typeof AdminStudentsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/exam/$assessmentId': {
       id: '/exam/$assessmentId'
       path: '/exam/$assessmentId'
@@ -306,6 +489,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudentProfileRouteImport
       parentRoute: typeof StudentRoute
     }
+    '/admin/assessments/$assessmentId': {
+      id: '/admin/assessments/$assessmentId'
+      path: '/$assessmentId'
+      fullPath: '/admin/assessments/$assessmentId'
+      preLoaderRoute: typeof AdminAssessmentsAssessmentIdRouteImport
+      parentRoute: typeof AdminAssessmentsRoute
+    }
+    '/admin/assessments/new': {
+      id: '/admin/assessments/new'
+      path: '/new'
+      fullPath: '/admin/assessments/new'
+      preLoaderRoute: typeof AdminAssessmentsNewRouteImport
+      parentRoute: typeof AdminAssessmentsRoute
+    }
+    '/admin/students/$id': {
+      id: '/admin/students/$id'
+      path: '/$id'
+      fullPath: '/admin/students/$id'
+      preLoaderRoute: typeof AdminStudentsIdRouteImport
+      parentRoute: typeof AdminStudentsRoute
+    }
     '/student/results/': {
       id: '/student/results/'
       path: '/results'
@@ -320,14 +524,76 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StudentResultsResultIdRouteImport
       parentRoute: typeof StudentRoute
     }
+    '/admin/assessments/$assessmentId/edit': {
+      id: '/admin/assessments/$assessmentId/edit'
+      path: '/edit'
+      fullPath: '/admin/assessments/$assessmentId/edit'
+      preLoaderRoute: typeof AdminAssessmentsAssessmentIdEditRouteImport
+      parentRoute: typeof AdminAssessmentsAssessmentIdRoute
+    }
   }
 }
 
+interface AdminAssessmentsAssessmentIdRouteChildren {
+  AdminAssessmentsAssessmentIdEditRoute: typeof AdminAssessmentsAssessmentIdEditRoute
+}
+
+const AdminAssessmentsAssessmentIdRouteChildren: AdminAssessmentsAssessmentIdRouteChildren =
+  {
+    AdminAssessmentsAssessmentIdEditRoute:
+      AdminAssessmentsAssessmentIdEditRoute,
+  }
+
+const AdminAssessmentsAssessmentIdRouteWithChildren =
+  AdminAssessmentsAssessmentIdRoute._addFileChildren(
+    AdminAssessmentsAssessmentIdRouteChildren,
+  )
+
+interface AdminAssessmentsRouteChildren {
+  AdminAssessmentsAssessmentIdRoute: typeof AdminAssessmentsAssessmentIdRouteWithChildren
+  AdminAssessmentsNewRoute: typeof AdminAssessmentsNewRoute
+}
+
+const AdminAssessmentsRouteChildren: AdminAssessmentsRouteChildren = {
+  AdminAssessmentsAssessmentIdRoute:
+    AdminAssessmentsAssessmentIdRouteWithChildren,
+  AdminAssessmentsNewRoute: AdminAssessmentsNewRoute,
+}
+
+const AdminAssessmentsRouteWithChildren =
+  AdminAssessmentsRoute._addFileChildren(AdminAssessmentsRouteChildren)
+
+interface AdminStudentsRouteChildren {
+  AdminStudentsIdRoute: typeof AdminStudentsIdRoute
+}
+
+const AdminStudentsRouteChildren: AdminStudentsRouteChildren = {
+  AdminStudentsIdRoute: AdminStudentsIdRoute,
+}
+
+const AdminStudentsRouteWithChildren = AdminStudentsRoute._addFileChildren(
+  AdminStudentsRouteChildren,
+)
+
 interface AdminRouteChildren {
+  AdminAcademicYearsRoute: typeof AdminAcademicYearsRoute
+  AdminAssessmentsRoute: typeof AdminAssessmentsRouteWithChildren
+  AdminProctoringRoute: typeof AdminProctoringRoute
+  AdminProfileRoute: typeof AdminProfileRoute
+  AdminReportsRoute: typeof AdminReportsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminStudentsRoute: typeof AdminStudentsRouteWithChildren
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminAcademicYearsRoute: AdminAcademicYearsRoute,
+  AdminAssessmentsRoute: AdminAssessmentsRouteWithChildren,
+  AdminProctoringRoute: AdminProctoringRoute,
+  AdminProfileRoute: AdminProfileRoute,
+  AdminReportsRoute: AdminReportsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminStudentsRoute: AdminStudentsRouteWithChildren,
   AdminIndexRoute: AdminIndexRoute,
 }
 

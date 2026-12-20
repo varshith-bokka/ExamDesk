@@ -84,10 +84,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: `${APP_NAME} · ${APP_TAGLINE}` },
-      { name: "description", content: "ExamDesk is a college assessment platform: students take timed online tests for their academic year and admins manage papers, students and results." },
+      {
+        name: "description",
+        content:
+          "ExamDesk is a college assessment platform: students take timed online tests for their academic year and admins manage papers, students and results.",
+      },
       { name: "author", content: APP_NAME },
       { property: "og:title", content: APP_NAME },
-      { property: "og:description", content: "ExamDesk is a college assessment platform: students take timed online tests for their academic year and admins manage papers, students and results." },
+      {
+        property: "og:description",
+        content:
+          "ExamDesk is a college assessment platform: students take timed online tests for their academic year and admins manage papers, students and results.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

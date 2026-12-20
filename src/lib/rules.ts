@@ -19,7 +19,12 @@ const YEAR_NAMES: Record<Year, string> = {
   3: "Third Year",
   4: "Fourth Year",
 };
-const YEAR_SHORT: Record<Year, string> = { 1: "1st Year", 2: "2nd Year", 3: "3rd Year", 4: "4th Year" };
+const YEAR_SHORT: Record<Year, string> = {
+  1: "1st Year",
+  2: "2nd Year",
+  3: "3rd Year",
+  4: "4th Year",
+};
 export const yearName = (y: Year) => YEAR_NAMES[y];
 export const yearShort = (y: Year | null) => (y ? YEAR_SHORT[y] : "—");
 export const toYear = (v: unknown): Year | null => {
@@ -27,7 +32,10 @@ export const toYear = (v: unknown): Year | null => {
   return n === 1 || n === 2 || n === 3 || n === 4 ? n : null;
 };
 
-export function windowStatus(a: Pick<Assessment, "published" | "startAt" | "endAt">, now: Date): WindowStatus {
+export function windowStatus(
+  a: Pick<Assessment, "published" | "startAt" | "endAt">,
+  now: Date,
+): WindowStatus {
   if (!a.published) return "draft";
   const t = now.getTime();
   if (t < new Date(a.startAt).getTime()) return "upcoming";

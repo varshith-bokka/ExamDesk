@@ -26,7 +26,9 @@ function ProfilePage() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
         <Panel>
           <div className="flex items-center gap-4">
-            <span className="grid size-16 shrink-0 place-items-center rounded-full bg-primary font-display text-xl font-semibold text-primary-foreground">{initials(user.name)}</span>
+            <span className="grid size-16 shrink-0 place-items-center rounded-full bg-primary font-display text-xl font-semibold text-primary-foreground">
+              {initials(user.name)}
+            </span>
             <div className="min-w-0">
               <p className="truncate text-lg font-semibold">{user.name}</p>
               <p className="truncate text-sm text-muted-foreground">{user.email}</p>
@@ -40,7 +42,10 @@ function ProfilePage() {
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-xs text-muted-foreground">Your academic year, department, section and roll number can be changed only by the examination cell.</p>
+          <p className="mt-3 text-xs text-muted-foreground">
+            Your academic year, department, section and roll number can be changed only by the
+            examination cell.
+          </p>
         </Panel>
         <div className="grid content-start gap-6">
           <ProfileDetailsForm user={user} canEditEmail={false} />

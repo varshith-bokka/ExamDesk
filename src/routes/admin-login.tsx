@@ -22,7 +22,14 @@ function AdminLoginPage() {
     <AuthLayout
       title="Admin sign in"
       subtitle="For examination cell staff only."
-      footer={<p>Are you a student? <Link to="/login" className="font-medium text-primary hover:underline">Student sign in</Link></p>}
+      footer={
+        <p>
+          Are you a student?{" "}
+          <Link to="/login" className="font-medium text-primary hover:underline">
+            Student sign in
+          </Link>
+        </p>
+      }
     >
       <LoginForm role="admin" demo={DEMO_ADMIN} />
     </AuthLayout>

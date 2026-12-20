@@ -37,7 +37,17 @@ function NavList({ nav, onNavigate }: { nav: NavItem[]; onNavigate?: () => void 
   );
 }
 
-export function DashboardShell({ nav, user, roleLabel, children }: { nav: NavItem[]; user: PublicUser; roleLabel: string; children: ReactNode }) {
+export function DashboardShell({
+  nav,
+  user,
+  roleLabel,
+  children,
+}: {
+  nav: NavItem[];
+  user: PublicUser;
+  roleLabel: string;
+  children: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -54,18 +64,27 @@ export function DashboardShell({ nav, user, roleLabel, children }: { nav: NavIte
         <Brand className="text-sidebar-accent-foreground" />
       </div>
       <div className="flex-1 overflow-y-auto p-3">
-        <p className="px-3 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-wider opacity-60">{roleLabel}</p>
+        <p className="px-3 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-wider opacity-60">
+          {roleLabel}
+        </p>
         <NavList nav={nav} {...(close ? { onNavigate: close } : {})} />
       </div>
       <div className="border-t border-sidebar-border p-3">
         <div className="flex items-center gap-3 rounded-lg px-2 py-2">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sidebar-primary text-sm font-semibold text-sidebar-primary-foreground">{initials(user.name)}</span>
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-sidebar-primary text-sm font-semibold text-sidebar-primary-foreground">
+            {initials(user.name)}
+          </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium text-sidebar-accent-foreground">{user.name}</p>
+            <p className="truncate text-sm font-medium text-sidebar-accent-foreground">
+              {user.name}
+            </p>
             <p className="truncate text-xs opacity-70">{user.email}</p>
           </div>
         </div>
-        <button onClick={signOut} className="mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
+        <button
+          onClick={signOut}
+          className="mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+        >
           <LogOut className="size-4" />
           Sign out
         </button>
@@ -75,7 +94,9 @@ export function DashboardShell({ nav, user, roleLabel, children }: { nav: NavIte
 
   return (
     <div className="min-h-screen bg-background lg:pl-64">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-sidebar-border lg:block">{side()}</aside>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-sidebar-border lg:block">
+        {side()}
+      </aside>
       <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background/90 px-4 backdrop-blur lg:hidden">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>

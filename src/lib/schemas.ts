@@ -39,8 +39,14 @@ export type AssessmentInput = z.infer<typeof assessmentSchema>;
 
 export const questionSchema = z.object({
   text: z.string().trim().min(3, "Enter the question").max(1000),
-  options: z.array(z.string().trim().min(1, "All four options are required").max(300)).length(4, "Four options are required"),
-  correctIndex: z.number().int().min(0, "Choose the correct answer").max(3, "Choose the correct answer"),
+  options: z
+    .array(z.string().trim().min(1, "All four options are required").max(300))
+    .length(4, "Four options are required"),
+  correctIndex: z
+    .number()
+    .int()
+    .min(0, "Choose the correct answer")
+    .max(3, "Choose the correct answer"),
   marks: z.number().min(0.5, "Marks must be at least 0.5").max(100),
 });
 export type QuestionInput = z.infer<typeof questionSchema>;

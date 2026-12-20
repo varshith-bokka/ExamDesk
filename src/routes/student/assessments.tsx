@@ -18,7 +18,11 @@ export const Route = createFileRoute("/student/assessments")({
     const st = s["status"];
     return { ...(y ? { year: y } : {}), ...(typeof st === "string" ? { status: st } : {}) };
   },
-  head: () => pageHead("Assessments", "Assessments assigned to your academic year, with their schedule and status."),
+  head: () =>
+    pageHead(
+      "Assessments",
+      "Assessments assigned to your academic year, with their schedule and status.",
+    ),
   component: AssessmentsPage,
 });
 
@@ -29,7 +33,10 @@ function AssessmentsPage() {
   const status = STATUSES.find((s) => s === search.status) ?? "all";
   return (
     <>
-      <PageHeader title="Assessments" description={`You are registered in ${yearShort(user.year)}, ${user.department}, Section ${user.section}.`} />
+      <PageHeader
+        title="Assessments"
+        description={`You are registered in ${yearShort(user.year)}, ${user.department}, Section ${user.section}.`}
+      />
 
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Academic year">
         {YEARS.map((y) => (
@@ -54,7 +61,13 @@ function AssessmentsPage() {
             icon={Lock}
             title={`${yearName(year)} assessments are locked`}
             description={`These are open only to ${yearName(year).toLowerCase()} students. You can attend assessments assigned to ${yearName(user.year ?? 1)}.`}
-            action={<Button asChild variant="outline"><Link from={Route.fullPath} to="." search={{}}>Go to my year</Link></Button>}
+            action={
+              <Button asChild variant="outline">
+                <Link from={Route.fullPath} to="." search={{}}>
+                  Go to my year
+                </Link>
+              </Button>
+            }
           />
         </div>
       ) : (
@@ -80,14 +93,27 @@ function AssessmentsPage() {
 }
 
 function AssessmentList({ year, status }: { year: Year; status: string }) {
-  const { data } = useSuspenseQuery({ queryKey: ["student", "assessments", year], queryFn: () => listMyAssessments(year) });
+  const { data } = useSuspenseQuery({
+    queryKey: ["student", "assessments", year],
+    queryFn: () => listMyAssessments(year),
+  });
   const rows = status === "all" ? data : data.filter((r) => r.status === status);
   if (rows.length === 0) {
-    return <div className="mt-6"><EmptyState icon={ClipboardList} title="No assessments here" description="Nothing matches this filter for your academic year yet." /></div>;
+    return (
+      <div className="mt-6">
+        <EmptyState
+          icon={ClipboardList}
+          title="No assessments here"
+          description="Nothing matches this filter for your academic year yet."
+        />
+      </div>
+    );
   }
   return (
     <div className="mt-5 grid gap-4 lg:grid-cols-2">
-      {rows.map((r) => <AssessmentCard key={r.assessment.id} row={r} />)}
+      {rows.map((r) => (
+        <AssessmentCard key={r.assessment.id} row={r} />
+      ))}
     </div>
   );
 }
@@ -105,7 +131,9 @@ function AssessmentCard({ row }: { row: StudentAssessmentRow }) {
         <div className="min-w-0">
           <h2 className="text-lg font-semibold leading-snug">{a.name}</h2>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {yearName(a.year)}{a.department ? ` · ${a.department} only` : ""}{a.section ? ` · Section ${a.section}` : ""}
+            {yearName(a.year)}
+            {a.department ? ` · ${a.department} only` : ""}
+            {a.section ? ` · Section ${a.section}` : ""}
           </p>
         </div>
         <StatusPill status={row.status} />
@@ -114,14 +142,21 @@ function AssessmentCard({ row }: { row: StudentAssessmentRow }) {
       <dl className="mt-4 grid grid-cols-3 gap-2">
         {facts.map((f) => (
           <div key={f.label} className="rounded-lg bg-muted/60 px-3 py-2">
-            <dt className="flex items-center gap-1 text-[11px] text-muted-foreground"><f.icon className="size-3" />{f.label}</dt>
+            <dt className="flex items-center gap-1 text-[11px] text-muted-foreground">
+              <f.icon className="size-3" />
+              {f.label}
+            </dt>
             <dd className="text-sm font-semibold tabular-nums">{f.value}</dd>
           </div>
         ))}
       </dl>
       <div className="mt-3 grid gap-1 text-xs text-muted-foreground">
-        <p className="flex items-center gap-1.5"><CalendarClock className="size-3.5" /> Starts {fmtDateTime(a.startAt)}</p>
-        <p className="flex items-center gap-1.5"><CalendarClock className="size-3.5" /> Ends {fmtDateTime(a.endAt)}</p>
+        <p className="flex items-center gap-1.5">
+          <CalendarClock className="size-3.5" /> Starts {fmtDateTime(a.startAt)}
+        </p>
+        <p className="flex items-center gap-1.5">
+          <CalendarClock className="size-3.5" /> Ends {fmtDateTime(a.endAt)}
+        </p>
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-4">
         <p className="text-xs text-muted-foreground">
@@ -131,14 +166,24 @@ function AssessmentCard({ row }: { row: StudentAssessmentRow }) {
         </p>
         <div className="flex gap-2">
           {row.lastResultId ? (
-            <Button asChild variant="outline" size="sm"><Link to="/student/results/$resultId" params={{ resultId: row.lastResultId }}>View result</Link></Button>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/student/results/$resultId" params={{ resultId: row.lastResultId }}>
+                View result
+              </Link>
+            </Button>
           ) : null}
           {row.status === "active" ? (
             <Button asChild size="sm">
-              <Link to="/exam/$assessmentId" params={{ assessmentId: a.id }}><Play className="size-4" />{row.inProgress ? "Resume Assessment" : "Start Assessment"}</Link>
+              <Link to="/exam/$assessmentId" params={{ assessmentId: a.id }}>
+                <Play className="size-4" />
+                {row.inProgress ? "Resume Assessment" : "Start Assessment"}
+              </Link>
             </Button>
           ) : !row.lastResultId ? (
-            <Button size="sm" disabled><Play className="size-4" />Start Assessment</Button>
+            <Button size="sm" disabled>
+              <Play className="size-4" />
+              Start Assessment
+            </Button>
           ) : null}
         </div>
       </div>

@@ -90,13 +90,22 @@ function leaderboard(d: Db): Performer[] {
     if (u.role !== "student" || !u.active || !m || m.size === 0) continue;
     const vals = [...m.values()];
     const score = Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10;
-    rows.push({ studentId: u.id, name: u.name, year: u.year, department: u.department, score, tests: vals.length, rank: 0 });
+    rows.push({
+      studentId: u.id,
+      name: u.name,
+      year: u.year,
+      department: u.department,
+      score,
+      tests: vals.length,
+      rank: 0,
+    });
   }
   rows.sort((a, b) => b.score - a.score || b.tests - a.tests || a.name.localeCompare(b.name));
   rows.forEach((r, i) => (r.rank = i + 1));
   return rows;
 }
-const avg = (xs: number[]) => (xs.length ? Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10 : 0);
+const avg = (xs: number[]) =>
+  xs.length ? Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10 : 0;
 
 function finalize(d: Db, attempt: Attempt, reason: SubmitReason): Result {
   const existing = d.results.find((r) => r.attemptId === attempt.id);
@@ -108,8 +117,12 @@ function finalize(d: Db, attempt: Attempt, reason: SubmitReason): Result {
   attempt.submitReason = reason;
   attempt.submittedAt = nowIso();
   const result: Result = {
-    id: newId("res"), attemptId: attempt.id, assessmentId: a.id, studentId: attempt.studentId,
-    ...score, submittedAt: attempt.submittedAt,
+    id: newId("res"),
+    attemptId: attempt.id,
+    assessmentId: a.id,
+    studentId: attempt.studentId,
+    ...score,
+    submittedAt: attempt.submittedAt,
   };
   d.results.push(result);
   return result;
@@ -127,7 +140,9 @@ function sweep(d: Db) {
   if (changed) persist();
 }
 const submittedCount = (d: Db, studentId: string, assessmentId: string) =>
-  d.attempts.filter((x) => x.studentId === studentId && x.assessmentId === assessmentId && x.status === "submitted").length;
+  d.attempts.filter(
+    (x) => x.studentId === studentId && x.assessmentId === assessmentId && x.status === "submitted",
+  ).length;
 
 /* ───────────── Auth ───────────── */
 
@@ -141,8 +156,13 @@ export function currentUser(): PublicUser | null {
 export async function login(email: string, password: string, role: Role): Promise<PublicUser> {
   await wait();
   const u = db().users.find((x) => x.email.toLowerCase() === email.trim().toLowerCase());
-  if (!u || u.password !== password || u.role !== role) throw new ApiError(401, "Incorrect email or password.");
-  if (!u.active) throw new ApiError(403, "This account has been deactivated. Please contact your administrator.");
+  if (!u || u.password !== password || u.role !== role)
+    throw new ApiError(401, "Incorrect email or password.");
+  if (!u.active)
+    throw new ApiError(
+      403,
+      "This account has been deactivated. Please contact your administrator.",
+    );
   setSession(u.id);
   return toPublic(u);
 }
@@ -154,9 +174,20 @@ export async function register(input: RegisterInput): Promise<PublicUser> {
   if (!p.success) throw new ApiError(400, firstIssue(p.error));
   const d = db();
   const v = p.data;
-  if (d.users.some((u) => u.email.toLowerCase() === v.email.toLowerCase())) throw new ApiError(409, "An account with this email already exists.");
-  if (d.users.some((u) => u.rollNumber && u.rollNumber.toLowerCase() === v.rollNumber.toLowerCase())) throw new ApiError(409, "This roll number is already registered.");
-  const u: User = { id: newId("stu"), role: "student", ...v, email: v.email.toLowerCase(), active: true, createdAt: nowIso() };
+  if (d.users.some((u) => u.email.toLowerCase() === v.email.toLowerCase()))
+    throw new ApiError(409, "An account with this email already exists.");
+  if (
+    d.users.some((u) => u.rollNumber && u.rollNumber.toLowerCase() === v.rollNumber.toLowerCase())
+  )
+    throw new ApiError(409, "This roll number is already registered.");
+  const u: User = {
+    id: newId("stu"),
+    role: "student",
+    ...v,
+    email: v.email.toLowerCase(),
+    active: true,
+    createdAt: nowIso(),
+  };
   d.users.push(u);
   persist();
   setSession(u.id);
@@ -169,7 +200,10 @@ export async function logout() {
 }
 
 /** PATCH /api/users/me — students may change only their name; year, roll number and department stay with the admin. */
-export async function updateMyProfile(input: { name: string; email?: string }): Promise<PublicUser> {
+export async function updateMyProfile(input: {
+  name: string;
+  email?: string;
+}): Promise<PublicUser> {
   await wait();
   const me = requireUser();
   const name = input.name.trim();
@@ -177,8 +211,10 @@ export async function updateMyProfile(input: { name: string; email?: string }): 
   me.name = name.slice(0, 80);
   if (me.role === "admin" && input.email) {
     const email = input.email.trim().toLowerCase();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new ApiError(400, "Enter a valid email address.");
-    if (db().users.some((u) => u.id !== me.id && u.email.toLowerCase() === email)) throw new ApiError(409, "That email is already in use.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      throw new ApiError(400, "Enter a valid email address.");
+    if (db().users.some((u) => u.id !== me.id && u.email.toLowerCase() === email))
+      throw new ApiError(409, "That email is already in use.");
     me.email = email;
   }
   persist();
@@ -211,14 +247,18 @@ function studentRows(d: Db, me: User): StudentAssessmentRow[] {
   return d.assessments
     .filter((a) => canStudentAccess(me, a))
     .map((a) => {
-      const mine = d.results.filter((r) => r.studentId === me.id && r.assessmentId === a.id).sort((x, y) => y.submittedAt.localeCompare(x.submittedAt));
+      const mine = d.results
+        .filter((r) => r.studentId === me.id && r.assessmentId === a.id)
+        .sort((x, y) => y.submittedAt.localeCompare(x.submittedAt));
       const used = submittedCount(d, me.id, a.id);
       return {
         assessment: a,
         questionCount: d.questions.filter((q) => q.assessmentId === a.id).length,
         status: studentStatus(a, used, now),
         attemptsUsed: used,
-        inProgress: d.attempts.some((x) => x.studentId === me.id && x.assessmentId === a.id && x.status === "in_progress"),
+        inProgress: d.attempts.some(
+          (x) => x.studentId === me.id && x.assessmentId === a.id && x.status === "in_progress",
+        ),
         lastResultId: mine[0]?.id ?? null,
         lastPercentage: mine[0]?.percentage ?? null,
       };
@@ -230,7 +270,8 @@ function studentRows(d: Db, me: User): StudentAssessmentRow[] {
 export async function listMyAssessments(year: Year): Promise<StudentAssessmentRow[]> {
   await wait();
   const me = requireUser("student");
-  if (year !== me.year) throw new ApiError(403, "You can only open assessments for your own academic year.");
+  if (year !== me.year)
+    throw new ApiError(403, "You can only open assessments for your own academic year.");
   const d = db();
   sweep(d);
   return studentRows(d, me);
@@ -274,12 +315,18 @@ export async function getExam(assessmentId: string): Promise<ExamPayload> {
   const d = db();
   sweep(d);
   const a = find(d.assessments, assessmentId, "Assessment");
-  if (!canStudentAccess(me, a)) throw new ApiError(403, "This assessment is not assigned to your academic year.");
+  if (!canStudentAccess(me, a))
+    throw new ApiError(403, "This assessment is not assigned to your academic year.");
   const used = submittedCount(d, me.id, a.id);
   return {
     assessment: a,
-    questions: d.questions.filter((q) => q.assessmentId === a.id).map(({ correctIndex: _hidden, ...q }) => q),
-    attempt: d.attempts.find((x) => x.studentId === me.id && x.assessmentId === a.id && x.status === "in_progress") ?? null,
+    questions: d.questions
+      .filter((q) => q.assessmentId === a.id)
+      .map(({ correctIndex: _hidden, ...q }) => q),
+    attempt:
+      d.attempts.find(
+        (x) => x.studentId === me.id && x.assessmentId === a.id && x.status === "in_progress",
+      ) ?? null,
     attemptsUsed: used,
     status: studentStatus(a, used, new Date()),
     proctoring: { warningLimit: d.settings.warningLimit, limitAction: d.settings.limitAction },
@@ -293,20 +340,34 @@ export async function startAttempt(assessmentId: string): Promise<Attempt> {
   const d = db();
   sweep(d);
   const a = find(d.assessments, assessmentId, "Assessment");
-  if (!canStudentAccess(me, a)) throw new ApiError(403, "This assessment is not assigned to your academic year.");
-  const open = d.attempts.find((x) => x.studentId === me.id && x.assessmentId === a.id && x.status === "in_progress");
+  if (!canStudentAccess(me, a))
+    throw new ApiError(403, "This assessment is not assigned to your academic year.");
+  const open = d.attempts.find(
+    (x) => x.studentId === me.id && x.assessmentId === a.id && x.status === "in_progress",
+  );
   if (open) return open;
   const w = windowStatus(a, new Date());
   if (w === "upcoming") throw new ApiError(400, "This assessment has not started yet.");
   if (w !== "active") throw new ApiError(400, "This assessment is closed.");
-  if (submittedCount(d, me.id, a.id) >= a.maxAttempts) throw new ApiError(400, "You have used all your attempts for this assessment.");
-  if (!d.questions.some((q) => q.assessmentId === a.id)) throw new ApiError(400, "This assessment has no questions yet.");
+  if (submittedCount(d, me.id, a.id) >= a.maxAttempts)
+    throw new ApiError(400, "You have used all your attempts for this assessment.");
+  if (!d.questions.some((q) => q.assessmentId === a.id))
+    throw new ApiError(400, "This assessment has no questions yet.");
   const start = Date.now();
   const deadline = Math.min(start + a.durationMinutes * 60_000, new Date(a.endAt).getTime());
   const at: Attempt = {
-    id: newId("att"), assessmentId: a.id, studentId: me.id, startedAt: new Date(start).toISOString(),
-    deadline: new Date(deadline).toISOString(), submittedAt: null, status: "in_progress", submitReason: null,
-    answers: {}, marked: [], violations: 0, flagged: false,
+    id: newId("att"),
+    assessmentId: a.id,
+    studentId: me.id,
+    startedAt: new Date(start).toISOString(),
+    deadline: new Date(deadline).toISOString(),
+    submittedAt: null,
+    status: "in_progress",
+    submitReason: null,
+    answers: {},
+    marked: [],
+    violations: 0,
+    flagged: false,
   };
   d.attempts.push(at);
   persist();
@@ -320,12 +381,20 @@ function myOpenAttempt(d: Db, me: User, attemptId: string): Attempt {
 }
 
 /** PUT /api/attempts/:id/answers — called automatically as the student answers. */
-export async function saveAnswers(attemptId: string, answers: Record<string, number>, marked: string[]) {
+export async function saveAnswers(
+  attemptId: string,
+  answers: Record<string, number>,
+  marked: string[],
+) {
   const me = requireUser("student");
   const d = db();
   const at = myOpenAttempt(d, me, attemptId);
   if (at.status !== "in_progress") return;
-  const valid = new Map(d.questions.filter((q) => q.assessmentId === at.assessmentId).map((q) => [q.id, q.options.length]));
+  const valid = new Map(
+    d.questions
+      .filter((q) => q.assessmentId === at.assessmentId)
+      .map((q) => [q.id, q.options.length]),
+  );
   const clean: Record<string, number> = {};
   for (const [qid, idx] of Object.entries(answers)) {
     const n = valid.get(qid);
@@ -354,23 +423,40 @@ export interface ViolationResponse {
   resultId: string | null;
 }
 /** POST /api/attempts/:id/violations */
-export async function logViolation(attemptId: string, type: ProctorEventType, message: string): Promise<ViolationResponse> {
+export async function logViolation(
+  attemptId: string,
+  type: ProctorEventType,
+  message: string,
+): Promise<ViolationResponse> {
   const me = requireUser("student");
   const d = db();
   const at = myOpenAttempt(d, me, attemptId);
   const { warningLimit, limitAction } = d.settings;
-  if (at.status !== "in_progress") return { count: at.violations, limit: warningLimit, outcome: "warn", resultId: null };
+  if (at.status !== "in_progress")
+    return { count: at.violations, limit: warningLimit, outcome: "warn", resultId: null };
   const base = { attemptId: at.id, assessmentId: at.assessmentId, studentId: me.id };
   at.violations += 1;
   d.logs.push({ id: newId("log"), ...base, type, message, at: nowIso() });
   const outcome = violationOutcome(at.violations, warningLimit, limitAction);
   let resultId: string | null = null;
   if (outcome === "auto_submit") {
-    d.logs.push({ id: newId("log"), ...base, type: "auto_submit", message: "Warning limit reached – assessment submitted automatically", at: nowIso() });
+    d.logs.push({
+      id: newId("log"),
+      ...base,
+      type: "auto_submit",
+      message: "Warning limit reached – assessment submitted automatically",
+      at: nowIso(),
+    });
     resultId = finalize(d, at, "violations").id;
   } else if (outcome === "flag" && !at.flagged) {
     at.flagged = true;
-    d.logs.push({ id: newId("log"), ...base, type: "flagged", message: "Warning limit reached – attempt flagged for review", at: nowIso() });
+    d.logs.push({
+      id: newId("log"),
+      ...base,
+      type: "flagged",
+      message: "Warning limit reached – attempt flagged for review",
+      at: nowIso(),
+    });
   }
   persist();
   return { count: at.violations, limit: warningLimit, outcome, resultId };
@@ -392,7 +478,8 @@ export async function listMyResults(): Promise<ResultRow[]> {
     .sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))
     .map((r) => ({
       result: r,
-      assessmentName: d.assessments.find((a) => a.id === r.assessmentId)?.name ?? "Removed assessment",
+      assessmentName:
+        d.assessments.find((a) => a.id === r.assessmentId)?.name ?? "Removed assessment",
       submitReason: d.attempts.find((x) => x.id === r.attemptId)?.submitReason ?? null,
     }));
 }
@@ -414,12 +501,21 @@ export async function getMyResult(resultId: string) {
   const a = d.assessments.find((x) => x.id === r.assessmentId) ?? null;
   const at = d.attempts.find((x) => x.id === r.attemptId) ?? null;
   // Answers are revealed only once the student can no longer retake the paper.
-  const closed = !a || windowStatus(a, new Date()) === "expired" || submittedCount(d, me.id, a.id) >= a.maxAttempts;
+  const closed =
+    !a ||
+    windowStatus(a, new Date()) === "expired" ||
+    submittedCount(d, me.id, a.id) >= a.maxAttempts;
   const review: ReviewItem[] | null =
     closed && at
       ? d.questions
           .filter((q) => q.assessmentId === r.assessmentId)
-          .map((q) => ({ text: q.text, options: q.options, marks: q.marks, chosen: at.answers[q.id] ?? null, correctIndex: q.correctIndex }))
+          .map((q) => ({
+            text: q.text,
+            options: q.options,
+            marks: q.marks,
+            chosen: at.answers[q.id] ?? null,
+            correctIndex: q.correctIndex,
+          }))
       : null;
   return {
     result: r,
@@ -440,7 +536,11 @@ export async function getMyPerformance() {
   const history = d.results
     .filter((r) => r.studentId === me.id)
     .sort((a, b) => a.submittedAt.localeCompare(b.submittedAt))
-    .map((r) => ({ result: r, assessmentName: d.assessments.find((a) => a.id === r.assessmentId)?.name ?? "Removed assessment" }));
+    .map((r) => ({
+      result: r,
+      assessmentName:
+        d.assessments.find((a) => a.id === r.assessmentId)?.name ?? "Removed assessment",
+    }));
   const board = leaderboard(d);
   const inYear = board.filter((b) => b.year === me.year);
   const pcts = history.map((h) => h.result.percentage);
@@ -450,7 +550,7 @@ export async function getMyPerformance() {
     best: pcts.length ? Math.max(...pcts) : 0,
     passed: history.filter((h) => h.result.status !== "Fail").length,
     rank: board.find((b) => b.studentId === me.id)?.rank ?? null,
-    yearRank: (inYear.findIndex((b) => b.studentId === me.id) + 1) || null,
+    yearRank: inYear.findIndex((b) => b.studentId === me.id) + 1 || null,
     yearSize: inYear.length,
   };
 }
@@ -546,7 +646,9 @@ export async function listAssessments(): Promise<AdminAssessmentRow[]> {
   await wait();
   requireUser("admin");
   const d = db();
-  return [...d.assessments].sort((a, b) => b.startAt.localeCompare(a.startAt)).map((a) => adminAssessmentRow(d, a));
+  return [...d.assessments]
+    .sort((a, b) => b.startAt.localeCompare(a.startAt))
+    .map((a) => adminAssessmentRow(d, a));
 }
 
 /** GET /api/admin/assessments/:id — includes correct answers, admins only. */
@@ -570,7 +672,8 @@ export async function saveAssessment(input: AssessmentInput, id?: string): Promi
   if (!p.success) throw new ApiError(400, firstIssue(p.error));
   const d = db();
   const v = { ...p.data, department: p.data.department || null, section: p.data.section || null };
-  if (v.published && id && !d.questions.some((q) => q.assessmentId === id)) throw new ApiError(400, "Add at least one question before publishing.");
+  if (v.published && id && !d.questions.some((q) => q.assessmentId === id))
+    throw new ApiError(400, "Add at least one question before publishing.");
   if (id) {
     const a = find(d.assessments, id, "Assessment");
     Object.assign(a, v);
@@ -589,7 +692,8 @@ export async function setPublished(id: string, published: boolean) {
   requireUser("admin");
   const d = db();
   const a = find(d.assessments, id, "Assessment");
-  if (published && !d.questions.some((q) => q.assessmentId === id)) throw new ApiError(400, "Add at least one question before publishing.");
+  if (published && !d.questions.some((q) => q.assessmentId === id))
+    throw new ApiError(400, "Add at least one question before publishing.");
   a.published = published;
   persist();
 }
@@ -609,7 +713,11 @@ export async function deleteAssessment(id: string) {
 }
 
 /** POST /api/admin/assessments/:id/questions, PUT /api/admin/questions/:id */
-export async function saveQuestion(assessmentId: string, input: QuestionInput, id?: string): Promise<Question> {
+export async function saveQuestion(
+  assessmentId: string,
+  input: QuestionInput,
+  id?: string,
+): Promise<Question> {
   await wait();
   requireUser("admin");
   const p = questionSchema.safeParse(input);
@@ -638,7 +746,10 @@ export async function deleteQuestion(id: string) {
 }
 
 /** POST /api/admin/assessments/:id/questions/bulk */
-export async function importQuestions(assessmentId: string, rows: QuestionInput[]): Promise<number> {
+export async function importQuestions(
+  assessmentId: string,
+  rows: QuestionInput[],
+): Promise<number> {
   await wait();
   requireUser("admin");
   const d = db();
@@ -680,7 +791,12 @@ export async function getStudentDetail(id: string) {
   const d = db();
   const u = find(d.users, id, "Student");
   const results = adminResultRows(d).filter((r) => r.result.studentId === id);
-  return { student: toPublic(u), results, average: avg(results.map((r) => r.result.percentage)), rank: leaderboard(d).find((b) => b.studentId === id)?.rank ?? null };
+  return {
+    student: toPublic(u),
+    results,
+    average: avg(results.map((r) => r.result.percentage)),
+    rank: leaderboard(d).find((b) => b.studentId === id)?.rank ?? null,
+  };
 }
 
 /** PUT /api/admin/students/:id */
@@ -692,8 +808,10 @@ export async function updateStudent(id: string, input: StudentUpdateInput) {
   const d = db();
   const u = find(d.users, id, "Student");
   const v = p.data;
-  if (d.users.some((x) => x.id !== id && x.email.toLowerCase() === v.email.toLowerCase())) throw new ApiError(409, "That email is already in use.");
-  if (d.users.some((x) => x.id !== id && x.rollNumber.toLowerCase() === v.rollNumber.toLowerCase())) throw new ApiError(409, "That roll number is already in use.");
+  if (d.users.some((x) => x.id !== id && x.email.toLowerCase() === v.email.toLowerCase()))
+    throw new ApiError(409, "That email is already in use.");
+  if (d.users.some((x) => x.id !== id && x.rollNumber.toLowerCase() === v.rollNumber.toLowerCase()))
+    throw new ApiError(409, "That roll number is already in use.");
   Object.assign(u, v, { email: v.email.toLowerCase() });
   persist();
 }
@@ -709,7 +827,9 @@ export async function setStudentActive(id: string, active: boolean) {
 }
 
 /** POST /api/admin/students/bulk */
-export async function importStudents(rows: RegisterInput[]): Promise<{ imported: number; skipped: number }> {
+export async function importStudents(
+  rows: RegisterInput[],
+): Promise<{ imported: number; skipped: number }> {
   await wait();
   requireUser("admin");
   const d = db();
@@ -717,12 +837,25 @@ export async function importStudents(rows: RegisterInput[]): Promise<{ imported:
   let skipped = 0;
   for (const row of rows) {
     const p = registerSchema.safeParse(row);
-    const dup = p.success && d.users.some((u) => u.email.toLowerCase() === p.data.email.toLowerCase() || u.rollNumber.toLowerCase() === p.data.rollNumber.toLowerCase());
+    const dup =
+      p.success &&
+      d.users.some(
+        (u) =>
+          u.email.toLowerCase() === p.data.email.toLowerCase() ||
+          u.rollNumber.toLowerCase() === p.data.rollNumber.toLowerCase(),
+      );
     if (!p.success || dup) {
       skipped++;
       continue;
     }
-    d.users.push({ id: newId("stu"), role: "student", ...p.data, email: p.data.email.toLowerCase(), active: true, createdAt: nowIso() });
+    d.users.push({
+      id: newId("stu"),
+      role: "student",
+      ...p.data,
+      email: p.data.email.toLowerCase(),
+      active: true,
+      createdAt: nowIso(),
+    });
     imported++;
   }
   persist();
@@ -733,7 +866,10 @@ export async function importStudents(rows: RegisterInput[]): Promise<{ imported:
 export async function listTakenIdentifiers() {
   requireUser("admin");
   const us = db().users;
-  return { emails: us.map((u) => u.email.toLowerCase()), rolls: us.map((u) => u.rollNumber.toLowerCase()).filter(Boolean) };
+  return {
+    emails: us.map((u) => u.email.toLowerCase()),
+    rolls: us.map((u) => u.rollNumber.toLowerCase()).filter(Boolean),
+  };
 }
 
 /** GET /api/admin/results */
@@ -755,17 +891,41 @@ export async function getReports() {
     label,
     submissions: rs.length,
     average: avg(rs.map((r) => r.result.percentage)),
-    passRate: rs.length ? Math.round((rs.filter((r) => r.result.status !== "Fail").length / rs.length) * 100) : 0,
+    passRate: rs.length
+      ? Math.round((rs.filter((r) => r.result.status !== "Fail").length / rs.length) * 100)
+      : 0,
   });
   const depts = [...new Set([...DEPARTMENTS, ...rows.map((r) => r.department)])].filter(Boolean);
   return {
-    yearWise: YEARS.map((y) => ({ year: y, ...group(String(y), rows.filter((r) => r.year === y)) })),
-    departmentWise: depts.map((dep) => group(dep, rows.filter((r) => r.department === dep))).filter((g) => g.submissions > 0),
+    yearWise: YEARS.map((y) => ({
+      year: y,
+      ...group(
+        String(y),
+        rows.filter((r) => r.year === y),
+      ),
+    })),
+    departmentWise: depts
+      .map((dep) =>
+        group(
+          dep,
+          rows.filter((r) => r.department === dep),
+        ),
+      )
+      .filter((g) => g.submissions > 0),
     assessmentWise: d.assessments
-      .map((a) => ({ year: a.year, ...group(a.name, rows.filter((r) => r.result.assessmentId === a.id)) }))
+      .map((a) => ({
+        year: a.year,
+        ...group(
+          a.name,
+          rows.filter((r) => r.result.assessmentId === a.id),
+        ),
+      }))
       .filter((g) => g.submissions > 0),
     topPerformers: leaderboard(d).slice(0, 10),
-    bands: (["Excellent", "Good", "Pass", "Fail"] as const).map((s) => ({ label: s, count: rows.filter((r) => r.result.status === s).length })),
+    bands: (["Excellent", "Good", "Pass", "Fail"] as const).map((s) => ({
+      label: s,
+      count: rows.filter((r) => r.result.status === s).length,
+    })),
   };
 }
 
@@ -815,7 +975,9 @@ export async function getYearOverview() {
       year: y,
       students: students.length,
       activeStudents: students.filter((s) => s.active).length,
-      departments: [...byDept.entries()].map(([department, count]) => ({ department, count })).sort((a, b) => b.count - a.count),
+      departments: [...byDept.entries()]
+        .map(([department, count]) => ({ department, count }))
+        .sort((a, b) => b.count - a.count),
       assessments: asms.map((a) => ({ id: a.id, name: a.name, status: windowStatus(a, now) })),
       average: avg(rows.filter((r) => r.year === y).map((r) => r.result.percentage)),
       submissions: rows.filter((r) => r.year === y).length,
@@ -846,4 +1008,5 @@ export async function resetSampleData() {
   setSession(null);
 }
 
-export const errorMessage = (e: unknown) => (e instanceof Error ? e.message : "Something went wrong. Please try again.");
+export const errorMessage = (e: unknown) =>
+  e instanceof Error ? e.message : "Something went wrong. Please try again.";

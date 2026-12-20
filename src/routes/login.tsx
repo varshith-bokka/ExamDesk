@@ -19,8 +19,18 @@ function LoginPage() {
       subtitle="Use the email and password you registered with."
       footer={
         <div className="grid gap-2">
-          <p>New here? <Link to="/register" className="font-medium text-primary hover:underline">Create a student account</Link></p>
-          <p>Staff member? <Link to="/admin-login" className="font-medium text-primary hover:underline">Admin sign in</Link></p>
+          <p>
+            New here?{" "}
+            <Link to="/register" className="font-medium text-primary hover:underline">
+              Create a student account
+            </Link>
+          </p>
+          <p>
+            Staff member?{" "}
+            <Link to="/admin-login" className="font-medium text-primary hover:underline">
+              Admin sign in
+            </Link>
+          </p>
         </div>
       }
     >

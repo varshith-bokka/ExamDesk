@@ -6,7 +6,15 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import type { PerformanceStatus } from "@/lib/types";
 
-export function PageHeader({ title, description, actions }: { title: string; description?: string; actions?: ReactNode }) {
+export function PageHeader({
+  title,
+  description,
+  actions,
+}: {
+  title: string;
+  description?: string;
+  actions?: ReactNode;
+}) {
   return (
     <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
@@ -18,12 +26,25 @@ export function PageHeader({ title, description, actions }: { title: string; des
   );
 }
 
-export function StatCard({ label, value, hint, icon: Icon, tone = "primary" }: { label: string; value: ReactNode; hint?: string; icon: LucideIcon; tone?: "primary" | "success" | "warning" | "info" }) {
+export function StatCard({
+  label,
+  value,
+  hint,
+  icon: Icon,
+  tone = "primary",
+}: {
+  label: string;
+  value: ReactNode;
+  hint?: string;
+  icon: LucideIcon;
+  tone?: "primary" | "success" | "warning" | "info" | "destructive";
+}) {
   const tones = {
     primary: "bg-primary/10 text-primary",
     success: "bg-success/12 text-success",
     warning: "bg-warning/15 text-warning",
     info: "bg-info/12 text-info",
+    destructive: "bg-destructive/10 text-destructive",
   };
   return (
     <div className="rounded-xl border bg-card p-4 shadow-soft sm:p-5">
@@ -54,9 +75,23 @@ const PILL: Record<string, string> = {
   danger: "bg-destructive/10 text-destructive border-destructive/25",
   neutral: "bg-muted text-muted-foreground border-border",
 };
-export function Pill({ tone, children, className }: { tone: string; children: ReactNode; className?: string }) {
+export function Pill({
+  tone,
+  children,
+  className,
+}: {
+  tone: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <span className={cn("inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize", PILL[tone] ?? PILL["neutral"], className)}>
+    <span
+      className={cn(
+        "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize",
+        PILL[tone] ?? PILL["neutral"],
+        className,
+      )}
+    >
       {children}
     </span>
   );
@@ -67,16 +102,30 @@ export const StatusPill = ({ status }: { status: string }) => (
     {status}
   </Pill>
 );
-export const PerfPill = ({ status }: { status: PerformanceStatus }) => <Pill tone={status}>{status}</Pill>;
+export const PerfPill = ({ status }: { status: PerformanceStatus }) => (
+  <Pill tone={status}>{status}</Pill>
+);
 
-export function EmptyState({ icon: Icon, title, description, action }: { icon: LucideIcon; title: string; description?: string; action?: ReactNode }) {
+export function EmptyState({
+  icon: Icon,
+  title,
+  description,
+  action,
+}: {
+  icon: LucideIcon;
+  title: string;
+  description?: string;
+  action?: ReactNode;
+}) {
   return (
     <div className="flex flex-col items-center rounded-xl border border-dashed bg-card/60 px-6 py-12 text-center">
       <span className="grid size-12 place-items-center rounded-full bg-muted text-muted-foreground">
         <Icon className="size-6" />
       </span>
       <h3 className="mt-3 text-base font-semibold">{title}</h3>
-      {description ? <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p> : null}
+      {description ? (
+        <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>
+      ) : null}
       {action ? <div className="mt-4">{action}</div> : null}
     </div>
   );
@@ -84,24 +133,57 @@ export function EmptyState({ icon: Icon, title, description, action }: { icon: L
 
 export function PageLoader({ label = "Loading…" }: { label?: string }) {
   return (
-    <div className="flex min-h-[40vh] items-center justify-center gap-2 text-sm text-muted-foreground" role="status">
+    <div
+      className="flex min-h-[40vh] items-center justify-center gap-2 text-sm text-muted-foreground"
+      role="status"
+    >
       <Loader2 className="size-4 animate-spin" />
       {label}
     </div>
   );
 }
 
-export function Field({ label, htmlFor, error, hint, children, className }: { label: string; htmlFor?: string; error?: string | undefined; hint?: string; children: ReactNode; className?: string }) {
+export function Field({
+  label,
+  htmlFor,
+  error,
+  hint,
+  children,
+  className,
+}: {
+  label: string;
+  htmlFor?: string;
+  error?: string | undefined;
+  hint?: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <div className={cn("grid gap-1.5", className)}>
       <Label htmlFor={htmlFor}>{label}</Label>
       {children}
-      {error ? <p className="text-xs text-destructive">{error}</p> : hint ? <p className="text-xs text-muted-foreground">{hint}</p> : null}
+      {error ? (
+        <p className="text-xs text-destructive">{error}</p>
+      ) : hint ? (
+        <p className="text-xs text-muted-foreground">{hint}</p>
+      ) : null}
     </div>
   );
 }
 
-export function Panel({ title, description, action, children, className }: { title?: string; description?: string; action?: ReactNode; children: ReactNode; className?: string }) {
+export function Panel({
+  title,
+  description,
+  action,
+  children,
+  className,
+}: {
+  title?: string;
+  description?: string;
+  action?: ReactNode;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <section className={cn("rounded-xl border bg-card shadow-soft", className)}>
       {title ? (

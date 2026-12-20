@@ -4,7 +4,14 @@ import { toast } from "sonner";
 
 import { Pill } from "@/components/app/common";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { errorMessage } from "@/lib/api";
 import { downloadCsv, readSheetFile } from "@/lib/files";
 
@@ -27,7 +34,17 @@ interface Props<T> {
   onImport: (values: T[]) => Promise<string>;
 }
 
-export function BulkImportDialog<T>({ open, onOpenChange, title, description, headings, sampleRows, templateName, parse, onImport }: Props<T>) {
+export function BulkImportDialog<T>({
+  open,
+  onOpenChange,
+  title,
+  description,
+  headings,
+  sampleRows,
+  templateName,
+  parse,
+  onImport,
+}: Props<T>) {
   const [rows, setRows] = useState<ParsedRow<T>[] | null>(null);
   const [fileName, setFileName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -83,18 +100,43 @@ export function BulkImportDialog<T>({ open, onOpenChange, title, description, he
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-lg border p-4">
             <p className="text-sm font-medium">1. Get the sample template</p>
-            <p className="mt-1 text-xs text-muted-foreground">Opens in Excel or Google Sheets. Keep the heading row as it is.</p>
-            <Button variant="outline" size="sm" className="mt-3" onClick={() => downloadCsv(templateName, [headings, ...sampleRows])}>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Opens in Excel or Google Sheets. Keep the heading row as it is.
+            </p>
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-3"
+              onClick={() => downloadCsv(templateName, [headings, ...sampleRows])}
+            >
               <Download className="size-4" />
               Download template
             </Button>
           </div>
           <div className="rounded-lg border p-4">
             <p className="text-sm font-medium">2. Upload your file</p>
-            <p className="mt-1 text-xs text-muted-foreground">Excel (.xlsx) or CSV. Nothing is saved until you confirm below.</p>
-            <input ref={input} type="file" accept=".csv,.xlsx" className="sr-only" aria-label="Upload file" onChange={(e) => onFile(e.target.files?.[0])} />
-            <Button size="sm" className="mt-3" disabled={busy} onClick={() => input.current?.click()}>
-              {busy && !rows ? <Loader2 className="size-4 animate-spin" /> : <Upload className="size-4" />}
+            <p className="mt-1 text-xs text-muted-foreground">
+              Excel (.xlsx) or CSV. Nothing is saved until you confirm below.
+            </p>
+            <input
+              ref={input}
+              type="file"
+              accept=".csv,.xlsx"
+              className="sr-only"
+              aria-label="Upload file"
+              onChange={(e) => onFile(e.target.files?.[0])}
+            />
+            <Button
+              size="sm"
+              className="mt-3"
+              disabled={busy}
+              onClick={() => input.current?.click()}
+            >
+              {busy && !rows ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Upload className="size-4" />
+              )}
               {rows ? "Choose another file" : "Choose file"}
             </Button>
           </div>
@@ -114,17 +156,24 @@ export function BulkImportDialog<T>({ open, onOpenChange, title, description, he
                   <tr>
                     <th className="px-2 py-2 font-medium">Row</th>
                     {headings.map((h) => (
-                      <th key={h} className="px-2 py-2 font-medium">{h}</th>
+                      <th key={h} className="px-2 py-2 font-medium">
+                        {h}
+                      </th>
                     ))}
                     <th className="px-2 py-2 font-medium">Check</th>
                   </tr>
                 </thead>
                 <tbody>
                   {rows.map((r, i) => (
-                    <tr key={i} className={r.value === null ? "border-t bg-destructive/5" : "border-t"}>
+                    <tr
+                      key={i}
+                      className={r.value === null ? "border-t bg-destructive/5" : "border-t"}
+                    >
                       <td className="px-2 py-1.5 tabular-nums text-muted-foreground">{i + 2}</td>
                       {headings.map((h, c) => (
-                        <td key={h} className="max-w-40 truncate px-2 py-1.5">{r.cells[c] ?? ""}</td>
+                        <td key={h} className="max-w-40 truncate px-2 py-1.5">
+                          {r.cells[c] ?? ""}
+                        </td>
                       ))}
                       <td className="px-2 py-1.5">
                         {r.value === null ? (
@@ -148,7 +197,9 @@ export function BulkImportDialog<T>({ open, onOpenChange, title, description, he
         ) : null}
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => close(false)}>Cancel</Button>
+          <Button variant="outline" onClick={() => close(false)}>
+            Cancel
+          </Button>
           <Button disabled={busy || valid.length === 0} onClick={doImport}>
             {busy && rows ? <Loader2 className="size-4 animate-spin" /> : null}
             Import {valid.length} valid {valid.length === 1 ? "row" : "rows"}
